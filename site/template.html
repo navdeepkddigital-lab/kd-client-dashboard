@@ -44,6 +44,7 @@ main{padding:28px 0 64px}
 .panel.on{display:block}
 
 /* Summary */
+.sample-bar{background:#fff7e0;border:1px solid #f1dc9c;color:#6b5310;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
 .summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
 .summary .icon{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
 .summary h2{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:600}
@@ -158,6 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
 
     <section class="panel on" id="panel-performance">
+      <div class="sample-bar" id="sampleBar" hidden><b>Preview.</b> These numbers are sample data to show the layout. Real Google Search Console data will replace them.</div>
       <div class="summary">
         <div class="icon">G</div>
         <div>
@@ -281,6 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   function compact(n){return n>=10000?nf1.format(n/1000)+'k':fmt.format(Math.round(n));}
 
   document.getElementById('clientName').textContent = D.client.name;
+  if (D.sample) document.getElementById('sampleBar').hidden = false;
   document.title = D.client.name + ' · Growth dashboard';
   document.getElementById('metaLine').textContent = D.client.website + ' · Google data up to ' + dlabelY(D.data_until) + ' · Updated ' + dlabelY(D.generated);
   document.getElementById('footNote').textContent = 'Google Search Console data is usually 2 to 3 days behind.';

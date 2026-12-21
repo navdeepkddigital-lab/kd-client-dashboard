@@ -4,6 +4,8 @@ on:
   schedule:
     # Every Monday 03:17 UTC (08:47 IST)
     - cron: "17 3 * * 1"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,16 +35,29 @@ jobs:
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
-        run: python collector/gsc_pull.py
+        run: |
+          if [ -n "$GSC_REFRESH_TOKEN" ]; then
+            python collector/gsc_pull.py
+          else
+            echo "No Search Console secrets yet: publishing the sample preview."
+          fi
 
       - name: Build pages
-        run: python build/build.py
+        run: python build/build.py --sample
 
       - name: Lock pages with password
         env:
           PW: ${{ secrets.DASHBOARD_PASSWORD }}
+          HAS_DATA: ${{ secrets.GSC_REFRESH_TOKEN != '' }}
         run: |
-          if [ -z "$PW" ]; then echo "DASHBOARD_PASSWORD secret is missing"; exit 1; fi
+          if [ -z "$PW" ]; then
+            if [ "$HAS_DATA" = "true" ]; then
+              echo "Real data needs DASHBOARD_PASSWORD. Stopping so it is never published unlocked."
+              exit 1
+            fi
+            echo "No password set: the sample preview is published unlocked."
+            exit 0
+          fi
           for f in dist/*/index.html; do
             npx --yes staticrypt@3 "$f" -p "$PW" --short -d "$(dirname "$f")" \
               --remember 30 \

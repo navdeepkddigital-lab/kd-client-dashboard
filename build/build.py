@@ -19,6 +19,8 @@ def main():
     built = 0
     for client in clients:
         src = ROOT / "build" / "data" / client["id"] / "gsc.json"
+        if not src.exists() and "--sample" in sys.argv:
+            src = ROOT / "site" / "sample" / f"{client['id']}.json"
         if not src.exists():
             print(f"Skipping {client['name']}: no data file")
             continue
