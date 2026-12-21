@@ -1,0 +1,7 @@
+build/data/
+dist/
+.staticrypt.json
+gsc_token.json
+client_secret*.json
+__pycache__/
+node_modules/

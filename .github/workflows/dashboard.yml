@@ -1,0 +1,71 @@
+name: Update dashboard
+
+on:
+  schedule:
+    # Every Monday 03:17 UTC (08:47 IST)
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install requests
+
+      - name: Pull Search Console data
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+        run: python collector/gsc_pull.py
+
+      - name: Build pages
+        run: python build/build.py
+
+      - name: Lock pages with password
+        env:
+          PW: ${{ secrets.DASHBOARD_PASSWORD }}
+        run: |
+          if [ -z "$PW" ]; then echo "DASHBOARD_PASSWORD secret is missing"; exit 1; fi
+          for f in dist/*/index.html; do
+            npx --yes staticrypt@3 "$f" -p "$PW" --short -d "$(dirname "$f")" \
+              --remember 30 \
+              --template-title "Client dashboard" \
+              --template-instructions "Enter the password KD Digital shared with you." \
+              --template-button "Open dashboard" \
+              --template-color-primary "#1f5eff" \
+              --template-color-secondary "#f6f5f2"
+          done
+          rm -f .staticrypt.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

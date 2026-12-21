@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2;--card:#ffffff;--ink:#14161a;--ink2:#555b66;--ink3:#8a909b;
+  --line:#e7e5df;--soft:#f1efe9;--accent:#1f5eff;--accent-soft:#e8eeff;
+  --good:#12805c;--good-soft:#e3f4ec;--warn:#b4541a;--warn-soft:#fbede3;
+  --radius:16px;--shadow:0 1px 2px rgba(20,22,26,.04),0 8px 24px rgba(20,22,26,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header.top{background:#101215;color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4f7dff,#1f5eff);display:grid;place-items:center;font-size:12px;font-weight:700}
+.client-chip{font-size:13px;color:#c9ccd3;display:flex;gap:8px;align-items:center}
+.client-chip b{color:#fff;font-weight:600}
+.hero{background:#101215;color:#fff;padding:28px 0 0}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.hero h1 em{color:#9db4ff}
+.hero p.meta{margin:0;color:#a7acb6;font-size:14px}
+nav.tabs{display:flex;gap:4px;margin-top:26px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{appearance:none;border:0;background:transparent;color:#a7acb6;font:500 14px Inter,sans-serif;padding:12px 16px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+nav.tabs button .n{font-size:11px;color:#6e7480}
+nav.tabs button:hover{color:#fff}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+nav.tabs button.on .n{color:var(--ink3)}
+
+main{padding:28px 0 64px}
+.panel{display:none}
+.panel.on{display:block}
+
+/* Summary */
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.summary .icon{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+.summary h2{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:600}
+.summary p{margin:0;font-size:17px;line-height:1.55}
+.summary p b{font-weight:600}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:34px 0 14px;flex-wrap:wrap}
+.section-head h3{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.01em}
+.section-head p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{appearance:none;border:0;background:transparent;font:500 13px Inter,sans-serif;color:var(--ink2);padding:7px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 16px;position:relative}
+.kpi .label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);font-weight:500}
+.kpi .value{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.kpi .change{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.arrow{font-weight:600;font-variant-numeric:tabular-nums}
+.arrow.up{color:var(--good)} .arrow.down{color:var(--warn)} .arrow.flat{color:var(--ink3)}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.look{background:var(--warn-soft);color:var(--warn)}
+.tag.flat{background:var(--soft);color:var(--ink2)}
+.kpi .plain{margin:10px 0 0;font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+
+/* Help tooltip */
+.help{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);color:var(--ink3);font-size:10px;font-weight:700;cursor:help;flex:none}
+.help .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:240px;background:#14161a;color:#fff;font-size:12.5px;font-weight:400;line-height:1.45;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20;text-align:left}
+.help:hover .tip,.help:focus .tip{opacity:1}
+
+/* Chart */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.chart-legend{display:flex;gap:18px;font-size:13px;color:var(--ink2);margin-bottom:8px;flex-wrap:wrap}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#chart{position:relative}
+#chart svg{display:block;width:100%;height:auto}
+#chart .ttip{position:absolute;pointer-events:none;background:#14161a;color:#fff;font-size:12.5px;padding:8px 10px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,-110%)}
+.chart-note{margin:10px 0 0;font-size:13px;color:var(--ink2)}
+
+/* Tables */
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.tbl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tbl-head h4{margin:0;font-size:16px;font-weight:600}
+.tbl-head p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:right;font-weight:500;color:var(--ink3);font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--soft);font-variant-numeric:tabular-nums;vertical-align:top}
+td:first-child{max-width:340px;overflow-wrap:anywhere}
+td .sub{display:block;font-size:12px;color:var(--ink3)}
+tr:last-child td{border-bottom:0}
+.empty{color:var(--ink3);font-size:13.5px;padding:18px 0;text-align:center}
+.more{margin-top:10px;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font:500 13px Inter,sans-serif;color:var(--ink2);cursor:pointer}
+
+.bars .row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13.5px}
+.bars .row span:first-child{width:70px;color:var(--ink2)}
+.bars .track{flex:1;height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bars .fill{height:100%;background:var(--accent);border-radius:999px}
+.bars .row span:last-child{width:110px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Coming soon */
+.soon{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:48px 28px;text-align:center}
+.soon h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:32px;margin:0 0 8px}
+.soon p{margin:0 auto;max-width:520px;color:var(--ink2)}
+.soon ul{list-style:none;padding:0;margin:22px auto 0;max-width:520px;text-align:left}
+.soon li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink3);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .kpi .value{font-size:26px}
+  .summary{padding:18px}
+  .summary p{font-size:15.5px}
+  td:first-child{max-width:180px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot">KD</span>KD Digital</div>
+    <div class="client-chip">Client <b id="clientName"></b></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <h1>Your growth, <em>week by week.</em></h1>
+    <p class="meta" id="metaLine"></p>
+    <nav class="tabs" id="tabs">
+      <button class="on" data-tab="performance"><span class="n">01</span>Performance</button>
+      <button data-tab="work"><span class="n">02</span>Work</button>
+      <button data-tab="leads"><span class="n">03</span>Leads</button>
+      <button data-tab="competitors"><span class="n">04</span>Competitors</button>
+      <button data-tab="security"><span class="n">05</span>Security</button>
+      <button data-tab="reports"><span class="n">06</span>Reports</button>
+    </nav>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="panel on" id="panel-performance">
+      <div class="summary">
+        <div class="icon">G</div>
+        <div>
+          <h2>In short</h2>
+          <p id="summaryText"></p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h3>Google Search</h3>
+          <p>How people found your website on Google. Data from Google Search Console.</p>
+        </div>
+        <div class="seg" id="rangeSeg">
+          <button data-r="7">Last 7 days</button>
+          <button data-r="28" class="on">Last 28 days</button>
+          <button data-r="90">Last 3 months</button>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="section-head">
+        <div>
+          <h3>Week by week</h3>
+          <p>Each point is one week (Monday to Sunday).</p>
+        </div>
+        <div class="seg" id="chartSeg">
+          <button data-w="13">3 months</button>
+          <button data-w="26" class="on">6 months</button>
+          <button data-w="52">12 months</button>
+          <button data-w="0">All</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chart-legend">
+          <span><i style="background:var(--accent)"></i>Clicks (left scale)</span>
+          <span><i style="background:#c9b27c"></i>Times shown on Google (right scale)</span>
+        </div>
+        <div id="chart"></div>
+        <p class="chart-note" id="chartNote"></p>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h3>What people searched</h3>
+          <p id="tablesNote"></p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="tbl-head">
+            <div>
+              <h4>Searches that brought visitors</h4>
+              <p id="qSubtitle">The words people typed into Google before clicking your site.</p>
+            </div>
+            <div class="seg" id="qSeg">
+              <button data-q="top" class="on">Top</button>
+              <button data-q="new">New</button>
+              <button data-q="down">Dropping</button>
+            </div>
+          </div>
+          <div id="qTable"></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="tbl-head">
+              <div>
+                <h4>Pages people landed on</h4>
+                <p>Which pages of your site Google sent people to.</p>
+              </div>
+            </div>
+            <div id="pTable"></div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="tbl-head">
+              <div>
+                <h4>Phone or computer</h4>
+                <p id="devNote">Where clicks came from, last 28 days.</p>
+              </div>
+            </div>
+            <div class="bars" id="devices"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-work">
+      <div class="soon"><h3>Work</h3><p>This tab will show the work done on your project each week and month.</p>
+        <ul><li>Work completed, with a filter for this week and this month</li><li>Work in progress</li><li>Anything that is holding work up, and what we are doing about it</li><li>Anything we need from you</li></ul></div>
+    </section>
+    <section class="panel" id="panel-leads">
+      <div class="soon"><h3>Leads</h3><p>This tab will show every enquiry your website brings in, week by week and by source.</p></div>
+    </section>
+    <section class="panel" id="panel-competitors">
+      <div class="soon"><h3>Competitors</h3><p>This tab will compare your visibility on Google with your main competitors.</p></div>
+    </section>
+    <section class="panel" id="panel-security">
+      <div class="soon"><h3>Security</h3><p>This tab will show your website's security checks and what was fixed.</p></div>
+    </section>
+    <section class="panel" id="panel-reports">
+      <div class="soon"><h3>Reports</h3><p>This tab will let you open and download weekly, monthly and 3-month reports.</p></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>Prepared by KD Digital</span><span id="footNote"></span></div>
+</footer>
+
+<script id="gsc-data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('gsc-data').textContent);
+  var fmt = new Intl.NumberFormat('en-US');
+  var nf1 = new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function dlabel(s){var p=s.split('-');return MONTHS[+p[1]-1]+' '+(+p[2]);}
+  function dlabelY(s){var p=s.split('-');return MONTHS[+p[1]-1]+' '+(+p[2])+', '+p[0];}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function compact(n){return n>=10000?nf1.format(n/1000)+'k':fmt.format(Math.round(n));}
+
+  document.getElementById('clientName').textContent = D.client.name;
+  document.title = D.client.name + ' · Growth dashboard';
+  document.getElementById('metaLine').textContent = D.client.website + ' · Google data up to ' + dlabelY(D.data_until) + ' · Updated ' + dlabelY(D.generated);
+  document.getElementById('footNote').textContent = 'Google Search Console data is usually 2 to 3 days behind.';
+
+  // Tabs
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='panel-'+b.dataset.tab);});
+    });
+  });
+
+  var daily = D.daily.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+
+  function totals(rows){
+    var c=0,i=0,pw=0;
+    rows.forEach(function(r){c+=r.clicks;i+=r.impressions;pw+=r.position*r.impressions;});
+    return {clicks:c,impressions:i,ctr:i?c/i:0,position:i?pw/i:0};
+  }
+  function windowRows(days,offset){
+    var end=daily.length-offset; return daily.slice(Math.max(0,end-days),end);
+  }
+
+  function pct(cur,prev){ if(!prev) return null; return (cur-prev)/prev*100; }
+
+  var HELP = {
+    clicks:'How many times someone clicked your website in Google search results.',
+    impressions:'How many times your website appeared in Google search results, even if nobody clicked.',
+    ctr:'Out of everyone who saw your website on Google, the share who clicked it.',
+    position:'Your average spot in Google results. Lower is better: 1 is the top result.'
+  };
+
+  // diff: change vs previous period (null = no earlier data)
+  // threshold: smallest change worth calling out
+  // lowerIsBetter: for position, a drop is an improvement
+  // text: how to print the change
+  function kpiCard(key,label,valueText,diff,threshold,lowerIsBetter,text,plain){
+    var cls='flat',tag='<span class="tag flat">Steady</span>',arrow='→ about the same';
+    if(diff===null){ arrow='no earlier data'; tag=''; }
+    else if(Math.abs(diff)>=threshold){
+      var good = lowerIsBetter ? diff<0 : diff>0;
+      cls = good?'up':'down';
+      arrow = (good?'▲ ':'▼ ') + text(diff);
+      tag = good?'<span class="tag good">Good</span>':'<span class="tag look">Worth a look</span>';
+    }
+    return '<div class="kpi"><div class="label">'+label+' <span class="help" tabindex="0">i<span class="tip">'+HELP[key]+'</span></span></div>'+
+      '<div class="value">'+valueText+'</div>'+
+      '<div class="change"><span class="arrow '+cls+'">'+arrow+'</span>'+tag+'</div>'+
+      '<p class="plain">'+plain+'</p></div>';
+  }
+
+  var range = 28;
+  function rangeWord(r){return r===7?'7 days':r===28?'28 days':'3 months';}
+
+  function renderKpis(){
+    var cur=totals(windowRows(range,0)), prev=totals(windowRows(range,range));
+    var hasPrev = windowRows(range,range).length>=range*0.8;
+    var pc = hasPrev?pct(cur.clicks,prev.clicks):null;
+    var pi = hasPrev?pct(cur.impressions,prev.impressions):null;
+    var ctrDiff = hasPrev?(cur.ctr-prev.ctr)*100:null;
+    var posDiff = hasPrev?(cur.position-prev.position):null;
+    var w = rangeWord(range);
+    var pctText=function(d){return nf1.format(Math.abs(d))+'% vs '+w+' before';};
+    var ctrPer100 = cur.ctr*100;
+    var html='';
+    html+=kpiCard('clicks','Visitors from Google',fmt.format(cur.clicks),pc,1,false,pctText,
+      'People who clicked through to your site in the last '+w+'.');
+    html+=kpiCard('impressions','Times shown on Google',compact(cur.impressions),pi,1,false,pctText,
+      'How often your site appeared in Google results in the last '+w+'.');
+    html+=kpiCard('ctr','Click rate',nf1.format(ctrPer100)+'%',ctrDiff,0.1,false,
+      function(d){return nf1.format(Math.abs(d))+' pts';},
+      ctrPer100>=1 ? 'About '+nf1.format(ctrPer100)+' in every 100 people who saw your site on Google clicked it.'
+                   : 'About '+nf1.format(ctrPer100*10)+' in every 1,000 people who saw your site on Google clicked it.');
+    html+=kpiCard('position','Average Google position',nf1.format(cur.position),posDiff,0.1,true,
+      function(d){return nf1.format(Math.abs(d))+(d<0?' places higher':' places lower');},
+      'On average your site shows around spot '+Math.max(1,Math.round(cur.position))+' in Google. Lower is better.');
+    document.getElementById('kpis').innerHTML=html;
+
+    // Summary
+    var s = 'In the last '+w+', <b>'+fmt.format(cur.clicks)+' people</b> visited your website from Google';
+    if(pc!==null && Math.abs(pc)>=1) s += ', <b>'+(pc>0?'up ':'down ')+nf1.format(Math.abs(pc))+'%</b> on the '+w+' before';
+    s += '. Your site was shown in Google results <b>'+fmt.format(cur.impressions)+' times</b>';
+    if(posDiff!==null && Math.abs(posDiff)>=0.1) s += ', and your average position '+(posDiff<0?'<b>improved</b> to ':'moved to ')+nf1.format(cur.position);
+    s += '.';
+    document.getElementById('summaryText').innerHTML = s;
+    var b = D.breakdowns.query[range===7?'7d':range===28?'28d':'90d'];
+    document.getElementById('tablesNote').textContent = dlabel(b.current.start)+' to '+dlabelY(b.current.end)+', compared with the '+w+' before.';
+    renderQueries(); renderPages();
+  }
+
+  // Weekly chart
+  function weekly(){
+    var m={},order=[];
+    daily.forEach(function(r){
+      var d=new Date(r.date+'T00:00:00Z'); var dow=(d.getUTCDay()+6)%7;
+      d.setUTCDate(d.getUTCDate()-dow); var k=d.toISOString().slice(0,10);
+      if(!m[k]){m[k]={week:k,clicks:0,impressions:0,days:0};order.push(k);}
+      m[k].clicks+=r.clicks;m[k].impressions+=r.impressions;m[k].days++;
+    });
+    return order.map(function(k){return m[k];}).filter(function(w){return w.days===7;});
+  }
+  var WEEKS = weekly(), wCount=26;
+  function renderChart(){
+    var pts = wCount?WEEKS.slice(-wCount):WEEKS;
+    var el=document.getElementById('chart');
+    if(pts.length<2){el.innerHTML='<p class="empty">Not enough weekly data yet.</p>';return;}
+    var small = el.clientWidth < 640;
+    var fs=small?17:11;
+    var W=small?520:1000,H=small?320:300,L=small?52:48,R=small?56:56,T=16,B=34;
+    var maxC=Math.max.apply(null,pts.map(function(p){return p.clicks;}))||1;
+    var maxI=Math.max.apply(null,pts.map(function(p){return p.impressions;}))||1;
+    function nice(v){var p=Math.pow(10,Math.floor(Math.log10(v)));var n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p;}
+    maxC=nice(maxC*1.1);maxI=nice(maxI*1.1);
+    var x=function(i){return L+(W-L-R)*i/(pts.length-1);};
+    var yc=function(v){return T+(H-T-B)*(1-v/maxC);};
+    var yi=function(v){return T+(H-T-B)*(1-v/maxI);};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly clicks and impressions">';
+    for(var g=0;g<=4;g++){var gy=T+(H-T-B)*g/4;
+      s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="#eeece6"/>';
+      s+='<text x="'+(L-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="'+fs+'" fill="#8a909b">'+compact(maxC*(1-g/4))+'</text>';
+      s+='<text x="'+(W-R+8)+'" y="'+(gy+4)+'" font-size="'+fs+'" fill="#a8946a">'+compact(maxI*(1-g/4))+'</text>';
+    }
+    var step=Math.ceil(pts.length/(small?4:8));
+    pts.forEach(function(p,i){ var last=pts.length-1; if((i%step===0 && last-i>=Math.ceil(step/2))||i===last){
+      s+='<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="'+fs+'" fill="#8a909b">'+dlabel(p.week)+'</text>';}});
+    var area='M'+x(0)+' '+yc(0);
+    pts.forEach(function(p,i){area+=' L'+x(i)+' '+yc(p.clicks);});
+    area+=' L'+x(pts.length-1)+' '+yc(0)+' Z';
+    s+='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5eff" stop-opacity=".22"/><stop offset="1" stop-color="#1f5eff" stop-opacity="0"/></linearGradient></defs>';
+    s+='<path d="'+area+'" fill="url(#ga)"/>';
+    s+='<path d="'+pts.map(function(p,i){return (i?'L':'M')+x(i)+' '+yc(p.clicks);}).join(' ')+'" fill="none" stroke="#1f5eff" stroke-width="2.4" stroke-linejoin="round"/>';
+    s+='<path d="'+pts.map(function(p,i){return (i?'L':'M')+x(i)+' '+yi(p.impressions);}).join(' ')+'" fill="none" stroke="#c9b27c" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+    s+='<line id="hx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="#14161a" stroke-opacity=".25" style="display:none"/>';
+    s+='<circle id="hc" r="5" fill="#1f5eff" stroke="#fff" stroke-width="2" style="display:none"/>';
+    s+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent" id="hz"/>';
+    s+='</svg><div class="ttip" id="tt"></div>';
+    el.innerHTML=s;
+    var svg=el.querySelector('svg'),tt=el.querySelector('#tt'),hx=el.querySelector('#hx'),hc=el.querySelector('#hc');
+    function move(ev){
+      var r=svg.getBoundingClientRect(); var px=(ev.clientX-r.left)/r.width*W;
+      var i=Math.round((px-L)/(W-L-R)*(pts.length-1)); i=Math.max(0,Math.min(pts.length-1,i));
+      var p=pts[i]; var cx=x(i);
+      hx.setAttribute('x1',cx);hx.setAttribute('x2',cx);hx.style.display='';
+      hc.setAttribute('cx',cx);hc.setAttribute('cy',yc(p.clicks));hc.style.display='';
+      var end=new Date(p.week+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+6);
+      tt.innerHTML='<b>Week of '+dlabel(p.week)+'</b><br>'+fmt.format(p.clicks)+' clicks · '+fmt.format(p.impressions)+' times shown';
+      tt.style.left=(cx/W*r.width)+'px'; tt.style.top=(yc(p.clicks)/H*r.height)+'px'; tt.style.opacity=1;
+    }
+    svg.addEventListener('mousemove',move);
+    svg.addEventListener('touchstart',function(e){move(e.touches[0]);},{passive:true});
+    svg.addEventListener('mouseleave',function(){tt.style.opacity=0;hx.style.display='none';hc.style.display='none';});
+    var first=pts[0].clicks, last=pts[pts.length-1].clicks;
+    var avgFirst = pts.slice(0,4).reduce(function(a,p){return a+p.clicks;},0)/Math.min(4,pts.length);
+    var avgLast = pts.slice(-4).reduce(function(a,p){return a+p.clicks;},0)/Math.min(4,pts.length);
+    var ch = pct(avgLast,avgFirst);
+    document.getElementById('chartNote').textContent = ch===null?'':
+      'Average weekly clicks in the latest 4 weeks: '+fmt.format(Math.round(avgLast))+', '+(ch>=0?'up ':'down ')+nf1.format(Math.abs(ch))+'% on the first 4 weeks of this view. Hover the chart to see any week.';
+  }
+
+  // Query / page tables
+  var qMode='top', qLimit=10, pLimit=10;
+  function key(){return range===7?'7d':range===28?'28d':'90d';}
+  function joinPrev(b){
+    var prev={}; b.previous.rows.forEach(function(r){prev[r.key]=r;});
+    return b.current.rows.map(function(r){return {key:r.key,clicks:r.clicks,impressions:r.impressions,position:r.position,prev:prev[r.key]||null};});
+  }
+  function deltaCell(cur,prev){
+    if(!prev) return '<span class="arrow up">new</span>';
+    var d=cur-prev; if(d===0) return '<span class="arrow flat">same</span>';
+    return '<span class="arrow '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+fmt.format(Math.abs(d))+'</span>';
+  }
+  function renderQueries(){
+    var b=D.breakdowns.query[key()];
+    var rows=joinPrev(b), html='';
+    var sub='';
+    if(qMode==='top'){ rows.sort(function(a,c){return c.clicks-a.clicks||c.impressions-a.impressions;}); sub='The words people typed into Google before clicking your site.'; }
+    if(qMode==='new'){ rows=rows.filter(function(r){return !r.prev;}).sort(function(a,c){return c.impressions-a.impressions;}); sub='Searches where your site showed up this period but not in the period before.'; }
+    if(qMode==='down'){
+      var cur={}; b.current.rows.forEach(function(r){cur[r.key]=r;});
+      rows=b.previous.rows.map(function(p){var c=cur[p.key]||{clicks:0,impressions:0,position:0};return {key:p.key,clicks:c.clicks,impressions:c.impressions,position:c.position,prev:p,drop:p.clicks-c.clicks};})
+        .filter(function(r){return r.drop>0;}).sort(function(a,c){return c.drop-a.drop;});
+      sub='Searches that brought fewer clicks than in the period before.';
+    }
+    document.getElementById('qSubtitle').textContent=sub;
+    if(!rows.length){document.getElementById('qTable').innerHTML='<p class="empty">Nothing to show for this period.</p>';return;}
+    html='<table><thead><tr><th>Search</th><th>Clicks</th><th class="hide-sm">Change</th><th class="hide-sm">Shown</th><th>Position</th></tr></thead><tbody>';
+    rows.slice(0,qLimit).forEach(function(r){
+      html+='<tr><td>'+esc(r.key)+'</td><td>'+fmt.format(r.clicks)+'</td><td class="hide-sm">'+deltaCell(r.clicks,r.prev?r.prev.clicks:null)+'</td><td class="hide-sm">'+fmt.format(r.impressions)+'</td><td>'+(r.position?nf1.format(r.position):'–')+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    if(rows.length>qLimit) html+='<button class="more" id="qMore">Show more</button>';
+    document.getElementById('qTable').innerHTML=html;
+    var m=document.getElementById('qMore'); if(m) m.onclick=function(){qLimit+=15;renderQueries();};
+  }
+  function shortUrl(u){ try{var x=new URL(u);return (x.pathname==='/'?'Home page':decodeURIComponent(x.pathname));}catch(e){return u;} }
+  function renderPages(){
+    var rows=joinPrev(D.breakdowns.page[key()]).sort(function(a,c){return c.clicks-a.clicks||c.impressions-a.impressions;});
+    if(!rows.length){document.getElementById('pTable').innerHTML='<p class="empty">Nothing to show for this period.</p>';return;}
+    var html='<table><thead><tr><th>Page</th><th>Clicks</th><th>Change</th></tr></thead><tbody>';
+    rows.slice(0,pLimit).forEach(function(r){
+      html+='<tr><td><a href="'+esc(r.key)+'" target="_blank" rel="noopener">'+esc(shortUrl(r.key))+'</a></td><td>'+fmt.format(r.clicks)+'</td><td>'+deltaCell(r.clicks,r.prev?r.prev.clicks:null)+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    if(rows.length>pLimit) html+='<button class="more" id="pMore">Show more</button>';
+    document.getElementById('pTable').innerHTML=html;
+    var m=document.getElementById('pMore'); if(m) m.onclick=function(){pLimit+=15;renderPages();};
+  }
+  function renderDevices(){
+    var rows=D.devices.rows.slice().sort(function(a,b){return b.clicks-a.clicks;});
+    var total=rows.reduce(function(a,r){return a+r.clicks;},0)||1;
+    var names={MOBILE:'Phone',DESKTOP:'Computer',TABLET:'Tablet'};
+    document.getElementById('devices').innerHTML=rows.map(function(r){
+      var p=r.clicks/total*100;
+      return '<div class="row"><span>'+(names[r.key]||r.key)+'</span><div class="track"><div class="fill" style="width:'+p.toFixed(1)+'%"></div></div><span>'+Math.round(p)+'% · '+fmt.format(r.clicks)+'</span></div>';
+    }).join('');
+  }
+
+  function seg(id,attr,fn){
+    document.querySelectorAll('#'+id+' button').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b);});
+        fn(b.dataset[attr]);
+      });
+    });
+  }
+  seg('rangeSeg','r',function(v){range=+v;qLimit=10;pLimit=10;renderKpis();});
+  seg('chartSeg','w',function(v){wCount=+v;renderChart();});
+  seg('qSeg','q',function(v){qMode=v;qLimit=10;renderQueries();});
+
+  renderKpis(); renderChart(); renderDevices();
+  var lastSmall = document.getElementById('chart').clientWidth < 640;
+  window.addEventListener('resize', function(){
+    var s = document.getElementById('chart').clientWidth < 640;
+    if (s !== lastSmall) { lastSmall = s; renderChart(); }
+  });
+})();
+</script>
+</body>
+</html>
